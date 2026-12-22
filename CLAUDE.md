@@ -55,11 +55,6 @@ Changes to these files propagate to every child template via `/sync-templates`:
 - **sync-templates skill** — the triage/apply/verify workflow. Changes here affect all downstream sync operations.
 - **settings.json** — base permissions only. Template authors add their own tool permissions.
 - **.githooks/** — minimal shells. Beads injects its blocks; template authors add quality checks to pre-commit.
-
-Required Workflows
-------------------
-
-Invoke `/technical-writer` when modifying the README — it is the public face of this project.
 <!-- END METATEMPLATE -->
 
 Issue Tracking
