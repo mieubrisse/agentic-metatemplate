@@ -25,8 +25,6 @@ An **agentic template repo** is a regular GitHub template repo with added infras
 
 5. **A sync skill** (`.claude/skills/sync-templates/`) — reads the lineage file, diffs upstream changes, triages them (adopt, adapt, or skip), and applies the relevant ones without overwriting your customizations.
 
-6. **Issue tracking with Beads** — [Beads](https://github.com/steveyegge/beads) (`bd`) provides lightweight, git-integrated issue tracking backed by a shared Dolt server. Running `bd init` during setup wires Beads into the git hooks automatically.
-
 The end-user experience: clone a template, open Claude Code, type `/setup-repo`, answer a few questions, and you have a fully configured project.
 
 What This Repo Is
@@ -62,7 +60,7 @@ When someone creates a repo from your template:
 2. The CLAUDE.md tells them to run `/setup-repo`
 3. The agent reads `REPO_SETUP_CHECKLIST.md` and walks through every step — replacing placeholders, configuring tools, running verification, and prompting for decisions
 4. When initialization is complete, the agent deletes the checklist and the initialization skill (they've served their purpose)
-5. The project is ready to use, with Beads issue tracking, Claude Code configuration, and git hooks already wired up
+5. The project is ready to use, with Claude Code configuration and git hooks already wired up
 
 Later, when you improve your template, your users can run `/sync-templates` to pull in your changes without losing their customizations.
 
@@ -75,7 +73,6 @@ Prerequisites
 -------------
 
 - [Claude Code](https://claude.com/claude-code) — the AI agent that runs the initialization and sync skills
-- [Beads](https://github.com/steveyegge/beads) (`brew install steveyegge/beads/beads`) — lightweight issue tracking (optional; git hooks degrade gracefully if not installed)
 
 Repository Layout
 -----------------
@@ -86,16 +83,12 @@ REPO_SETUP_CHECKLIST.md             End-user setup steps (consumed by /setup-rep
 TEMPLATE_SETUP_CHECKLIST.md         Template author setup steps (consumed by /setup-template)
 .source-templates.yml               Upstream template lineage tracking
 .claude/
-  settings.json                     Claude Code permissions and hooks
+  settings.json                     Claude Code permissions
   skills/
     setup-repo/SKILL.md             Agent-driven project setup (for end-users)
     setup-template/SKILL.md         Agent-driven template setup (for template authors)
     sync-templates/SKILL.md         Pull upstream template improvements
-.githooks/                          Git hooks (Beads appends its blocks via bd init)
+.githooks/                          Git hooks
   pre-commit                        Quality gates (template author extends)
-  prepare-commit-msg                Beads populates on init
-  post-checkout                     Beads populates on init
-  post-merge                        Beads populates on init
-  pre-push                          Beads populates on init
-.gitignore                          Standard ignores (build output, env files, Beads runtime)
+.gitignore                          Standard ignores (build output, env files)
 ```
