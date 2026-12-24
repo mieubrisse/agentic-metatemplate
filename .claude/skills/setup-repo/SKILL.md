@@ -2,7 +2,7 @@
 name: setup-repo
 description: >-
   Transforms this template repo into a real project. Invoke after creating a repo
-  from this template. Replaces placeholder names, configures Beads issue tracking,
+  from this template. Replaces placeholder names, sets up git hooks and a license,
   and verifies the project builds. Self-destructs after completion.
 ---
 
